@@ -1,0 +1,1 @@
+export { Prescription } from "./Prescription";

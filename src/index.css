@@ -1,0 +1,484 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* Design system (match 8080/welcome) */
+/* @layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 237 37% 25%;
+    --card: 40 40% 99%;
+    --card-foreground: 237 37% 25%;
+    --primary: 221 60% 19%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 237 30% 95%;
+    --secondary-foreground: 237 37% 25%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 237 20% 50%;
+    --border: 237 20% 90%;
+    --destructive: 0 84% 60%;
+    --success: 160 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 40 90% 50%;
+    --warning-foreground: 40 90% 15%;
+    --accent: 221 29% 92%;
+    --accent-foreground: 221 60% 19%;
+    --radius: 1rem;
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(221 60% 19%),
+      hsl(221 60% 26%)
+    );
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(221 60% 19%) 0%,
+      hsl(221 60% 26%) 100%
+    );
+    --shadow-md: 0 4px 12px hsl(221 60% 19% / 0.08);
+    --nav-height: 4rem;
+    --bottom-nav-height: 5rem;
+  }
+} */
+
+@layer base {
+  :root {
+    /* PulseLabs — electric blue + deep navy */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    --primary: 217 97% 47%;
+    --primary-foreground: 0 0% 100%;
+    --brand-blue: #0267F0;
+    --brand-blue-hover: #0253C4;
+    --brand-blue-active: #013E96;
+    --brand-navy: #031743;
+    --tw-ring-color: rgb(2 103 240 / 0.45);
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    --border: 0 0% 90%;
+
+    /* Status colors */
+    --destructive: 0 84% 60%;
+
+    --success: 160 60% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 40 90% 50%;
+    --warning-foreground: 40 90% 15%;
+
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 9%;
+
+    /* UI radius */
+    --radius: 1rem;
+
+    --gradient-primary: linear-gradient(
+      135deg,
+      hsl(217 97% 47%),
+      hsl(217 97% 35%)
+    );
+
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(217 97% 47%) 0%,
+      hsl(217 97% 28%) 100%
+    );
+
+    --shadow-md: 0 4px 12px hsl(0 0% 0% / 0.08);
+
+    /* Layout sizes */
+    --nav-height: 4rem;
+    --bottom-nav-height: 5rem;
+  }
+}
+
+@layer base {
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply antialiased;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+  button:focus-visible,
+  [type="button"]:focus-visible,
+  [type="submit"]:focus-visible,
+  [type="reset"]:focus-visible {
+    outline: none;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="date"],
+  input[type="tel"],
+  textarea {
+    @apply appearance-none;
+  }
+}
+
+@layer components {
+  .btn-brand {
+    background-color: var(--brand-blue);
+    color: #fff;
+  }
+  .btn-brand:hover:not(:disabled) {
+    background-color: var(--brand-blue-hover);
+  }
+  .btn-brand:active:not(:disabled) {
+    background-color: var(--brand-blue-active);
+  }
+  .btn-brand:disabled {
+    background-color: #81B1FB;
+    cursor: not-allowed;
+  }
+  .btn-brand-outline {
+    background-color: #fff;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+  }
+  .btn-brand-outline:hover:not(:disabled) {
+    background-color: #E6F0FE;
+    border-color: #428AF9;
+    color: var(--brand-blue-hover);
+  }
+  .link-brand {
+    color: var(--brand-blue);
+  }
+  .link-brand:hover {
+    color: var(--brand-blue-hover);
+  }
+
+  .gradient-bg {
+    background: var(--gradient-primary);
+  }
+  .text-primary-foreground {
+    @apply text-white;
+  }
+  .glass-card {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--border) / 0.5);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+  }
+  .card {
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  }
+
+  /* Exact 8080/welcome bookmark + warning note colors (--warning: 40 90% 50%) */
+  .bookmark-box {
+    background: hsl(40 90% 50% / 0.15);
+    border: 2px solid hsl(40 90% 50% / 0.4);
+  }
+  .warning-note {
+    background: hsl(40 90% 50% / 0.1);
+    border: 1px solid hsl(40 90% 50% / 0.2);
+  }
+
+  /* Header/nav opacity variants (avoid Tailwind opacity modifier on theme colors) */
+  .header-sticky-bg {
+    background-color: hsl(var(--background) / 0.95);
+  }
+  .border-b-subtle {
+    border-bottom-color: hsl(var(--border) / 0.5);
+  }
+  .border-r-subtle {
+    border-right-color: hsl(var(--border) / 0.4);
+  }
+  .nav-card-bg {
+    background-color: hsl(var(--card) / 0.95);
+  }
+
+  .section-title {
+    @apply text-xl md:text-2xl font-bold text-gray-900 mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-sm md:text-base text-gray-600 mb-6;
+  }
+
+  .section-container {
+    @apply bg-white rounded-xl shadow-md border border-gray-100/50 p-6 mb-6;
+  }
+
+  .nav-link {
+    @apply flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-all relative overflow-hidden;
+  }
+
+  .nav-link.active {
+    @apply bg-gray-100 text-gray-900 font-medium;
+  }
+
+  .nav-link.active::before {
+    content: "";
+    @apply absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-r;
+  }
+
+  .nav-link[title] {
+    @apply px-0 justify-center;
+  }
+
+  .nav-link[title] span {
+    @apply hidden;
+  }
+
+  .form-input {
+    @apply mt-1 block w-full rounded-lg border border-gray-300 px-4 py-2.5 bg-white focus:border-primary focus:ring-2 focus:ring-primary/20 focus:ring-opacity-50 transition-colors shadow-sm;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-gray-700;
+  }
+
+  .form-error {
+    @apply mt-1.5 text-sm text-red-600;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    @apply relative overflow-hidden bg-gray-100;
+  }
+
+  .shimmer::after {
+    content: "";
+    @apply absolute inset-0;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* Page transitions */
+  .page-enter {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 300ms,
+      transform 300ms;
+  }
+
+  .page-exit {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .page-exit-active {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 300ms,
+      transform 300ms;
+  }
+
+  /* Fade-in animation for staggered card appearance */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Progress Tracker Animations */
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Thin, subtle scrollbar for chat input etc. */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.25) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .touch-feedback {
+    @apply active:scale-95 transition-transform duration-150;
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+.logo_my {
+  max-width: 180px;
+  padding: 5px;
+  object-fit: contain;
+  /* background-color: #111; */
+}
+
+/* Chat widget / FAB: force to top-right, do not use bottom space */
+[data-widget-id="695bbc2a5a11881f465241c9"],
+#leadconnectorhq-chat,
+iframe[src*="leadconnectorhq"],
+iframe[src*="leadconnector"],
+[class*="leadconnector"][class*="widget"],
+[id*="leadconnector"][id*="chat"],
+[class*="leadconnector"][class*="chat"] {
+  position: fixed !important;
+  bottom: auto !important;
+  top: 5.5rem !important;
+  right: 1rem !important;
+  left: auto !important;
+  z-index: 9999;
+}
+
+/* Prevent widget wrapper from creating bottom strip */
+body:has(iframe[src*="leadconnector"]) {
+  padding-bottom: 0 !important;
+}
+main:has(iframe[src*="leadconnector"]) {
+  padding-bottom: inherit !important;
+}
+
+/* Import NProgress styles */
+@import "./styles/nprogress.css";
+
+@media print {
+  @page {
+    size: A4;
+    margin: 5mm;
+  }
+
+  html,
+  body {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide layout from PDF: only prescription content visible (no display:none on body - would hide #root and cause blank PDF) */
+  body * {
+    visibility: hidden;
+  }
+  .prescription-print-only,
+  .prescription-print-only * {
+    visibility: visible;
+  }
+  .prescription-print-only {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+    min-height: auto !important;
+  }
+
+  /* Hide chat / FAB widget and lead connector bubble button in PDF – never show in print */
+  [data-widget-id="695bbc2a5a11881f465241c9"],
+  #leadconnectorhq-chat,
+  iframe[src*="leadconnectorhq"],
+  iframe[src*="leadconnector"],
+  [class*="leadconnector"][class*="widget"],
+  [class*="leadconnector"][class*="chat"],
+  [id*="leadconnector"][id*="chat"],
+  .lc_text-widget--bubble,
+  button.lc_text-widget--bubble,
+  [class*="lc_text-widget--bubble"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+}
